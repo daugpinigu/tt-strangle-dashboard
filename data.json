@@ -1,7 +1,7 @@
 {
   "meta": {
     "startDate": "2026-06-12",
-    "lastUpdate": "2026-12-01 19:01 (intraday, po auto #170) · kainos per Nasdaq (CBOE feed neveikia), naujos pozicijos pristabdytos",
+    "lastUpdate": "2026-12-01 19:16 (intraday, po auto #170) · kainos per Nasdaq (CBOE feed neveikia), naujos pozicijos pristabdytos",
     "runCount": 170,
     "accountStart": 100000,
     "spyStartPrice": 737.76,
@@ -694,9 +694,9 @@
     },
     {
       "date": "2026-12-01",
-      "strategy": 92959,
-      "spy": 100043,
-      "qqq": 92986
+      "strategy": 92964,
+      "spy": 99999,
+      "qqq": 92901
     }
   ],
   "openPositions": [
@@ -716,7 +716,7 @@
       "putDelta": -0.158,
       "putPremium": 3.95,
       "credit": 7.28,
-      "currentCost": 4.82,
+      "currentCost": 4.7,
       "contracts": 1,
       "bpRegT": 2676,
       "stopCost": 14.56,
@@ -727,8 +727,8 @@
       "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
       "stressWorstGap": -1646,
       "notes": "AUTO entry. IVR=99.9 (CBOE-1y). worst 3y 1d gap 22.6%. earnings 2026-12-02 (cikle). full size, 2x kontraktai (risk-sizing ~1.5%). BP headroom sizing down: 2x -> 1x.",
-      "pnl": 246,
-      "spotNow": 193.24
+      "pnl": 258,
+      "spotNow": 193.46
     },
     {
       "id": 109,
@@ -746,7 +746,7 @@
       "putDelta": -0.168,
       "putPremium": 3.625,
       "credit": 5.81,
-      "currentCost": 4.53,
+      "currentCost": 4.54,
       "contracts": 1,
       "bpRegT": 1734,
       "stopCost": 11.62,
@@ -757,8 +757,8 @@
       "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
       "stressWorstGap": -2196,
       "notes": "AUTO entry. IVR=85.0 (CBOE-1y). worst 3y 1d gap 35.9%. earnings 2026-12-09 (cikle). full size, 3x kontraktai (risk-sizing ~1.5%). BP headroom sizing down: 3x -> 1x.",
-      "pnl": 128,
-      "spotNow": 109.495
+      "pnl": 127,
+      "spotNow": 109.4101
     },
     {
       "id": 111,
@@ -776,7 +776,7 @@
       "putDelta": -0.146,
       "putPremium": 1.9,
       "credit": 3.92,
-      "currentCost": 2.79,
+      "currentCost": 2.81,
       "contracts": 3,
       "bpRegT": 7377,
       "stopCost": 7.84,
@@ -787,8 +787,8 @@
       "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
       "stressWorstGap": -1176,
       "notes": "AUTO entry. IVR=71.2 (CBOE-1y). worst 3y 1d gap 8.2%. earnings data n/a (Zacks; NASDAQ kalendorius <=7d svarus). full size, 4x kontraktai (risk-sizing ~1.5%). BP headroom sizing down: 4x -> 3x.",
-      "pnl": 339,
-      "spotNow": 214.64
+      "pnl": 333,
+      "spotNow": 214.3
     }
   ],
   "closedTrades": [
