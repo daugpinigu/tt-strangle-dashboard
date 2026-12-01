@@ -99,11 +99,15 @@ MIN_CREDIT_BP = 0.12    # skip jei strangle credit < 12% jo Reg-T BP
 IVR_WINDOW_CAP = 252    # trailing langas IVR (kai prisikaupia -> tikras 1y)
 
 UA = {"User-Agent": "Mozilla/5.0"}
+# 2026-11-20: CBOE Cloudflare hotlink apsauga - cdn.cboe.com be Referer -> HTTP 403
+# (historical_data = IVR primary saltinis; be jo IVR eitu per optioncharts fallback)
+CBOE_UA = dict(UA, Referer="https://www.cboe.com/")
 
 def _get(url, timeout=30, tries=3):
+    hdr = CBOE_UA if "cboe.com/" in url else UA
     for i in range(tries):
         try:
-            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read().decode()
+            return urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=timeout).read().decode()
         except urllib.error.HTTPError as e:
             if e.code == 429 and i < tries - 1:
                 time.sleep(15 * (i + 1))   # rate limit backoff
@@ -402,11 +406,13 @@ def run_entry(data, get_chain, parse_sym, today):
                        f"({cal_fails}/{EARNINGS_BLACKOUT_DAYS + 1} d. fetch fail)")
 
     candidates = []  # (ivr, dict trade)
+    fetch_fail = 0   # chain'ai negauti (11-20..12-01 visi 403 -> logas melavo "filtrai")
     for t in UNIVERSE:
         time.sleep(0.4)   # mandagus tempas - CBOE 429 apsauga (naktiniam job'ui +12s ok)
         try:
             ch = get_chain(t)
         except Exception as e:
+            fetch_fail += 1
             continue
         iv30 = ch.get("iv30") or 0
         series = update_iv_history(hist, t, iv30, today)  # kaupiam savo serija (atsarga/audit)
@@ -566,7 +572,9 @@ def run_entry(data, get_chain, parse_sym, today):
                        f"{trade['callStrike']}C/{trade['putStrike']}P {trade['expiry']} "
                        f"credit ${trade['credit']} IVR {ivr} BP ${trade['bpRegT']}")
 
-    if not candidates:
+    if not candidates and fetch_fail:
+        actions.append(f"nauju kandidatu nera: {fetch_fail}/{len(UNIVERSE)} tickeriu chain'ai negauti")
+    elif not candidates:
         actions.append("nauju kandidatu nera (IVR/likvidumas/DTE filtrai)")
     elif opened == 0:
         actions.append("kandidatu buvo, bet caps/BP neleido atidaryti")

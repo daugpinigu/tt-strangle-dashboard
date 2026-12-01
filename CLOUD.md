@@ -70,6 +70,11 @@ TT_ALLOW_LOCAL=1 TT_PUBLISH=inrepo TT_STAMP_DIR=.stamps SKIP_NOTIFY=1 python3 up
   tyliai, nes TG secret'ų nėra); `success` be commit'o = tik cron'as po uždarymo (intraday skip). Pages kaltas tik jei
   raw `docs/index.html` naujesnis už live puslapį.
 - šaltinių pasiekiamumas iš runner'io: `gh workflow run probe.yml -R daugpinigu/tt-strangle-dashboard`
-- CBOE feed'o šviežumas: `curl -sIL https://cdn.cboe.com/api/global/delayed_quotes/options/AAPL.json | grep -i last-modified`
+- CBOE feed'o šviežumas: `curl -sIL -H 'Referer: https://www.cboe.com/' https://cdn.cboe.com/api/global/delayed_quotes/options/AAPL.json | grep -iE '^HTTP|last-modified'`
+- CBOE **HTTP 403** (nuo 2026-11-20 Cloudflare hotlink apsauga): be `Referer: https://www.cboe.com/` abu endpoint'ai
+  (options + historical_data) meta 403 su bet kokiu UA → `CBOE_HDR` (update.py) / `CBOE_UA` (entry.py). Simptomas
+  run-log'e: `CBOE neveikia (CBOE fetch fail (HTTPError 403)) -> kainos per Nasdaq` + `ENTRY PRISTABDYTAS` - markai
+  eina per Nasdaq, bet **naujų pozicijų nėra** (entry tik iš CBOE). 11-20..12-01 tai truko 11 d., nes iki fix'o
+  fetch klaida entry'je buvo nutylima ("naujų kandidatų nėra (filtrai)").
 - stale žyma dashboard'e: `⚠️ N poz. su senu marku (...)` = tik tos pozicijos be šviežio marko, dienos taškas rašomas;
   `⚠️ kainos pasenusios ... KPI/grafikas nejuda` = >25 % knygos arba SPY/QQQ be šviežių kainų, dienos taškas nerašomas.

@@ -57,11 +57,17 @@ STAMP_DIR = os.environ.get("TT_STAMP_DIR", "/tmp")
 os.makedirs(STAMP_DIR, exist_ok=True)
 LINK = "https://daugpinigu.github.io/tt-strangle-dashboard/"  # GitHub Pages (auto-publish)
 
+# 2026-11-20 incidentas: CBOE ijunge Cloudflare hotlink apsauga - be Referer is
+# www.cboe.com ir options, ir historical_data endpoint'ai meta HTTP 403 (bet koks
+# UA; su Referer 200 net su Python-urllib UA). Kodas 403 laike "CBOE pasenes" ->
+# markai ejo per Nasdaq, o entry (tik is CBOE) 11 d. tyliai neatidare nieko.
+CBOE_HDR = {"User-Agent": "Mozilla/5.0", "Referer": "https://www.cboe.com/"}
+
 def fetch(t, tries=4):
     url = f"https://cdn.cboe.com/api/global/delayed_quotes/options/{t}.json"
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            req = urllib.request.Request(url, headers=CBOE_HDR)
             with urllib.request.urlopen(req, timeout=30) as r:
                 j = json.load(r)
                 d = j["data"]
@@ -371,8 +377,8 @@ def main():
     chain_cache = {}      # ticker -> data (kad netraukti du kart)
 
     stale = {}            # ticker -> priezastis (CBOE IR Nasdaq abu negyvi)
-    via_nasdaq = set()    # tickeriai, markinti per Nasdaq atsargini saltini
-    entry_blocked = set() # entry kandidatai atmesti del pasenusio CBOE
+    via_nasdaq = {}       # ticker -> CBOE priezastis (markinta per Nasdaq atsargini saltini)
+    entry_blocked = {}    # ticker -> priezastis (entry kandidatas atmestas: CBOE pasenes/nepasiekiamas)
     nasdaq_cache = {}
     exp_by_t = {}
     for p in data["openPositions"]:
@@ -387,13 +393,18 @@ def main():
             why = feed_stale_reason(chain_cache[t])
         except Exception as e:
             chain_cache.pop(t, None)
+            code = getattr(e, "code", None)   # HTTPError -> 403/429/..., kitiems None
+            why = f"CBOE fetch fail ({type(e).__name__}{f' {code}' if code else ''})"
             if not fallback:
+                # 2026-11-20..12-01: fetch klaida (HTTP 403) cia buvo re-raise'inama
+                # BE entry_blocked -> entry tyliai praleisdavo visus tickerius, logas
+                # rode "nauju kandidatu nera (filtrai)", ne tikra priezasti
+                entry_blocked[t] = why
                 raise
-            why = f"CBOE fetch fail ({type(e).__name__})"
         if not why:
             return chain_cache[t]
         if not fallback:
-            entry_blocked.add(t)
+            entry_blocked[t] = why
             raise StaleFeed(why)
         # atsarginis saltinis
         try:
@@ -407,7 +418,7 @@ def main():
             # (phantom TP klase), SPY/QQQ -> vakaryksciai
             stale[t] = f"{why}; {nwhy}"
             raise StaleFeed(stale[t])
-        via_nasdaq.add(t)
+        via_nasdaq[t] = why
         return nasdaq_cache[t]
 
     still_open = []
@@ -540,10 +551,12 @@ def main():
         actions.insert(0, stale_msg)
     if via_nasdaq:
         # CBOE negyvas, bet Nasdaq atsarginis saltinis veike - equity taskas rasomas
-        actions.insert(0, f"CBOE pasenes -> kainos per Nasdaq ({len(via_nasdaq)} tick.)")
+        actions.insert(0, f"CBOE neveikia ({next(iter(via_nasdaq.values()))}) -> "
+                          f"kainos per Nasdaq ({len(via_nasdaq)} tick.)")
     if entry_blocked and not intraday:
-        actions.append(f"ENTRY PRISTABDYTAS: CBOE pasenes {len(entry_blocked)} kandidatams "
-                       f"(Nasdaq neturi deltu/IV - naujos pozicijos tik is CBOE)")
+        actions.append(f"ENTRY PRISTABDYTAS: CBOE neveikia {len(entry_blocked)} kandidatams "
+                       f"({next(iter(entry_blocked.values()))}; Nasdaq neturi deltu/IV - "
+                       f"naujos pozicijos tik is CBOE)")
     if write_point:
         if es and es[-1]["date"] == point["date"]:
             es[-1] = point   # tas pats run du kart per diena -> perrasom
