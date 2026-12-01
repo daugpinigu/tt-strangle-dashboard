@@ -62,17 +62,37 @@ LINK = "https://daugpinigu.github.io/tt-strangle-dashboard/"  # GitHub Pages (au
 # UA; su Referer 200 net su Python-urllib UA). Kodas 403 laike "CBOE pasenes" ->
 # markai ejo per Nasdaq, o entry (tik is CBOE) 11 d. tyliai neatidare nieko.
 CBOE_HDR = {"User-Agent": "Mozilla/5.0", "Referer": "https://www.cboe.com/"}
+# 2026-12-01: naujas cboe.com puslapis (/data/quotes/{t}/options) chain'us ima is v2 API.
+# Senas S3 JSON (cdn.cboe.com/.../options/{t}.json) daliai simboliu nebeatnaujinamas:
+# JPM/XOM/JNJ nuo 11-24, GS/CVX/OXY/LLY/CAT/CRM/SNOW... nuo 11-23, QCOM/PYPL/DIS nuo 11-30
+# (cf-cache-status REVALIDATED - stale pats origin'as). v2 = ta pati struktura (AAPL/KO:
+# tie patys kontraktai, expiry, laukai), sviezias visiems. Legacy lieka atsarginis.
+CBOE_V2 = "https://www-api.cboe.com/delayed_quote/api/v2/options/{t}"
+CBOE_LEGACY = "https://cdn.cboe.com/api/global/delayed_quotes/options/{t}.json"
+
+class CboeEmpty(Exception):
+    """HTTP 200, bet be chain'o (success=false / nera data.options) - be retry."""
 
 def fetch(t, tries=4):
-    url = f"https://cdn.cboe.com/api/global/delayed_quotes/options/{t}.json"
+    """CBOE delayed chain: v2 API -> jei klaida, legacy S3 JSON (maziau retry)."""
+    try:
+        return _cboe_get(CBOE_V2.format(t=t), tries)
+    except Exception:
+        d = _cboe_get(CBOE_LEGACY.format(t=t), max(1, tries // 2))
+        d["_source"] = "cboe-legacy"
+        return d
+
+def _cboe_get(url, tries):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers=CBOE_HDR)
             with urllib.request.urlopen(req, timeout=30) as r:
                 j = json.load(r)
-                d = j["data"]
-                d["_timestamp"] = j.get("timestamp")   # feed_stale_reason() patikrai
-                return d
+            d = j.get("data")
+            if not isinstance(d, dict) or not d.get("options"):
+                raise CboeEmpty(f"tuscias chain ({url.split('/')[2]})")
+            d["_timestamp"] = j.get("timestamp")   # feed_stale_reason() patikrai
+            return d
         except urllib.error.HTTPError as e:
             if e.code == 429 and i < tries - 1:
                 time.sleep(15 * (i + 1))   # CBOE rate limit - backoff 15/30/45s
