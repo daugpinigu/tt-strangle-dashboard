@@ -1,15 +1,15 @@
 {
   "meta": {
     "startDate": "2026-06-12",
-    "lastUpdate": "2026-11-30 23:23 (auto #169) · kainos per Nasdaq (CBOE feed neveikia), naujos pozicijos pristabdytos",
-    "runCount": 169,
+    "lastUpdate": "2026-12-01 17:14 (auto #170, rytinis) · kainos per Nasdaq (CBOE feed neveikia), naujos pozicijos pristabdytos",
+    "runCount": 170,
     "accountStart": 100000,
     "spyStartPrice": 737.76,
     "qqqStartPrice": 717.12,
     "benchmarkNote": "SPY/QQQ price return (be dividendu; dividendai pridedami ketvircio pabaigoje rankiniu koregavimu)",
-    "sessionDate": "2026-11-30",
+    "sessionDate": "2026-12-01",
     "lastFull": {
-      "morning": "2026-11-30",
+      "morning": "2026-12-01",
       "nightly": "2026-11-30"
     }
   },
@@ -691,6 +691,12 @@
       "strategy": 92965,
       "spy": 99386,
       "qqq": 91752
+    },
+    {
+      "date": "2026-12-01",
+      "strategy": 93039,
+      "spy": 99513,
+      "qqq": 92105
     }
   ],
   "openPositions": [
@@ -700,7 +706,7 @@
       "opened": "2026-11-17",
       "expiry": "2027-01-15",
       "dte": 59,
-      "dteLeft": 46,
+      "dteLeft": 45,
       "ivr": 99.9,
       "spotOpen": 194.82,
       "callStrike": 240.0,
@@ -710,7 +716,7 @@
       "putDelta": -0.158,
       "putPremium": 3.95,
       "credit": 7.28,
-      "currentCost": 5.07,
+      "currentCost": 4.81,
       "contracts": 1,
       "bpRegT": 2676,
       "stopCost": 14.56,
@@ -721,8 +727,8 @@
       "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
       "stressWorstGap": -1646,
       "notes": "AUTO entry. IVR=99.9 (CBOE-1y). worst 3y 1d gap 22.6%. earnings 2026-12-02 (cikle). full size, 2x kontraktai (risk-sizing ~1.5%). BP headroom sizing down: 2x -> 1x.",
-      "pnl": 221,
-      "spotNow": 193.63
+      "pnl": 247,
+      "spotNow": 192.77
     },
     {
       "id": 109,
@@ -730,7 +736,7 @@
       "opened": "2026-11-17",
       "expiry": "2027-01-15",
       "dte": 59,
-      "dteLeft": 46,
+      "dteLeft": 45,
       "ivr": 85.0,
       "spotOpen": 115.3,
       "callStrike": 155.0,
@@ -740,7 +746,7 @@
       "putDelta": -0.168,
       "putPremium": 3.625,
       "credit": 5.81,
-      "currentCost": 4.83,
+      "currentCost": 4.43,
       "contracts": 1,
       "bpRegT": 1734,
       "stopCost": 11.62,
@@ -751,38 +757,8 @@
       "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
       "stressWorstGap": -2196,
       "notes": "AUTO entry. IVR=85.0 (CBOE-1y). worst 3y 1d gap 35.9%. earnings 2026-12-09 (cikle). full size, 3x kontraktai (risk-sizing ~1.5%). BP headroom sizing down: 3x -> 1x.",
-      "pnl": 98,
-      "spotNow": 110.428
-    },
-    {
-      "id": 110,
-      "ticker": "SMCI",
-      "opened": "2026-11-17",
-      "expiry": "2027-01-15",
-      "dte": 59,
-      "dteLeft": 46,
-      "ivr": 79.3,
-      "spotOpen": 24.19,
-      "callStrike": 36.0,
-      "callDelta": 0.161,
-      "callPremium": 0.53,
-      "putStrike": 18.0,
-      "putDelta": -0.174,
-      "putPremium": 1.035,
-      "credit": 1.56,
-      "currentCost": 0.98,
-      "contracts": 2,
-      "bpRegT": 796,
-      "stopCost": 3.12,
-      "targetCost": 0.78,
-      "sizeMode": "full",
-      "earningsInCycle": null,
-      "earningsDate": null,
-      "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
-      "stressWorstGap": -813,
-      "notes": "AUTO entry. IVR=79.3 (CBOE-1y). worst 3y 1d gap 35.9%. earnings data n/a (Zacks; NASDAQ kalendorius <=7d svarus). full size, 10x kontraktai (risk-sizing ~1.5%). BP headroom sizing down: 10x -> 2x.",
-      "pnl": 116,
-      "spotNow": 23.78
+      "pnl": 138,
+      "spotNow": 108.825
     },
     {
       "id": 111,
@@ -790,7 +766,7 @@
       "opened": "2026-11-19",
       "expiry": "2027-01-15",
       "dte": 57,
-      "dteLeft": 46,
+      "dteLeft": 45,
       "ivr": 71.2,
       "spotOpen": 206.72,
       "callStrike": 230.0,
@@ -800,7 +776,7 @@
       "putDelta": -0.146,
       "putPremium": 1.9,
       "credit": 3.92,
-      "currentCost": 2.52,
+      "currentCost": 2.56,
       "contracts": 3,
       "bpRegT": 7377,
       "stopCost": 7.84,
@@ -811,8 +787,8 @@
       "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
       "stressWorstGap": -1176,
       "notes": "AUTO entry. IVR=71.2 (CBOE-1y). worst 3y 1d gap 8.2%. earnings data n/a (Zacks; NASDAQ kalendorius <=7d svarus). full size, 4x kontraktai (risk-sizing ~1.5%). BP headroom sizing down: 4x -> 3x.",
-      "pnl": 420,
-      "spotNow": 212.12
+      "pnl": 408,
+      "spotNow": 213.92
     }
   ],
   "closedTrades": [
@@ -4305,6 +4281,39 @@
       "closed": "2026-11-27",
       "closeCost": 9.79,
       "reason": "21 DTE exit"
+    },
+    {
+      "id": 110,
+      "ticker": "SMCI",
+      "opened": "2026-11-17",
+      "expiry": "2027-01-15",
+      "dte": 59,
+      "dteLeft": 45,
+      "ivr": 79.3,
+      "spotOpen": 24.19,
+      "callStrike": 36.0,
+      "callDelta": 0.161,
+      "callPremium": 0.53,
+      "putStrike": 18.0,
+      "putDelta": -0.174,
+      "putPremium": 1.035,
+      "credit": 1.56,
+      "currentCost": 0.78,
+      "contracts": 2,
+      "bpRegT": 796,
+      "stopCost": 3.12,
+      "targetCost": 0.78,
+      "sizeMode": "full",
+      "earningsInCycle": null,
+      "earningsDate": null,
+      "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
+      "stressWorstGap": -813,
+      "notes": "AUTO entry. IVR=79.3 (CBOE-1y). worst 3y 1d gap 35.9%. earnings data n/a (Zacks; NASDAQ kalendorius <=7d svarus). full size, 10x kontraktai (risk-sizing ~1.5%). BP headroom sizing down: 10x -> 2x. | uzdaryta pagal Nasdaq mid (CBOE outage)",
+      "pnl": 136,
+      "spotNow": 24.735,
+      "closed": "2026-12-01",
+      "closeCost": 0.88,
+      "reason": "50% profit (TP)"
     }
   ],
   "skippedLog": [
