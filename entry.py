@@ -286,6 +286,33 @@ def earnings_blackout_set(today, days=None):
         time.sleep(0.3)  # NASDAQ mandagumo tempas
     return s, fails
 
+EARNINGS_SEASONAL_DRIFT = 3    # +-d sezoninio lango paklaida (pernai -> siemet data slenka)
+EARNINGS_TRUST_MAX_DAYS = 60   # Zacks data praeityje ar toliau nei 60 d. = itartina
+
+def earnings_seasonal_set(today, days=None, drift=EARNINGS_SEASONAL_DRIFT):
+    """TRECIAS saltinis (2026-12-01 CRWD incidentas): NASDAQ/Zacks CRWD Q3 FY27 irase
+    i 11-23 kalendoriu kaip JAU paskelbta (netikras EPS), nors IR 11-04 skelbe 12-01 AMC ->
+    analyst n/a + 12-01 kalendoriuje CRWD nera -> fail-open atidare CRWD paciu earnings
+    diena. Abu "nepriklausomi" saltiniai remesi tuo paciu klaidingu irasu. Pernai to
+    paties lango kalendorius (today-364 d. = ta pati savaites diena, +-drift) - praeities
+    faktai, nepriklausomi nuo siu metu duomenu klaidu (CRWD pernai 2025-12-02).
+    Grazina (set, fetch_fails); savaitgaliai praleidziami (kalendorius tuscias)."""
+    if days is None:
+        days = EARNINGS_BLACKOUT_DAYS
+    base = today - datetime.timedelta(days=364)
+    s, fails = set(), 0
+    for i in range(-drift, days + drift + 1):
+        day = base + datetime.timedelta(days=i)
+        if day.weekday() >= 5:
+            continue
+        got = earnings_calendar_day(day)
+        if got is None:
+            fails += 1
+        else:
+            s |= got
+        time.sleep(0.3)
+    return s, fails
+
 # ---------- chain parsinimas ----------
 def _by_expiry(options, parse_sym, today):
     exps = {}
@@ -404,6 +431,9 @@ def run_entry(data, get_chain, parse_sym, today):
     if cal_fails:
         actions.append(f"ISPEJIMAS: earnings kalendorius nepilnas "
                        f"({cal_fails}/{EARNINGS_BLACKOUT_DAYS + 1} d. fetch fail)")
+    seas_set, seas_fails = earnings_seasonal_set(today)
+    if seas_fails:
+        actions.append(f"ISPEJIMAS: pernykstis earnings kalendorius nepilnas ({seas_fails} d. fetch fail)")
 
     candidates = []  # (ivr, dict trade)
     fetch_fail = 0   # chain'ai negauti (11-20..12-01 visi 403 -> logas melavo "filtrai")
@@ -469,9 +499,16 @@ def run_entry(data, get_chain, parse_sym, today):
         edays = (edate - today).days if edate else None
         analyst_hit = edays is not None and 0 <= edays <= EARNINGS_BLACKOUT_DAYS
         cal_hit = t in cal_set  # antras saltinis (2026-08-27 MRVL): blokuoja ir kai analyst n/a ar velesne data
-        if analyst_hit or cal_hit:
+        # trecias (2026-12-01 CRWD): pernai siame lange atsiskaite, o siu metu Zacks data
+        # nezinoma ar itartina -> blokuojam. Patikima Zacks data (0-60 d.) jo neperraso,
+        # kad AVGO/ORCL tipo vardai su zinoma data nebutu blokuojami anksciau nei 7 d.
+        seas_hit = (t in seas_set and not analyst_hit and not cal_hit
+                    and (edays is None or edays < 0 or edays > EARNINGS_TRUST_MAX_DAYS))
+        if analyst_hit or cal_hit or seas_hit:
             why = (f"earnings {edate.isoformat()} uz {edays}d" if analyst_hit
-                   else "earnings NASDAQ kalendoriuje")
+                   else "earnings NASDAQ kalendoriuje" if cal_hit
+                   else f"earnings tiketinas: pernai atsiskaite siame lange, Zacks "
+                        f"{edate.isoformat() if edate else 'n/a'}")
             _log_skip(data, {"date": today.isoformat(), "ticker": t, "ivr": ivr,
                                        "reason": f"{why} (blackout <={EARNINGS_BLACKOUT_DAYS}d)"})
             continue
@@ -514,7 +551,7 @@ def run_entry(data, get_chain, parse_sym, today):
             "notes": (f"AUTO entry. IVR={ivr} ({ivr_src}). "
                       f"worst 3y 1d gap {round(gap*100,1) if gap else '?'}%. "
                       + (f"earnings {edate.isoformat()} ({'cikle' if today < edate <= exp else 'ne cikle'}). "
-                         if edate else "earnings data n/a (Zacks; NASDAQ kalendorius <=7d svarus). ")
+                         if edate else "earnings data n/a (Zacks; NASDAQ kalendorius <=7d ir pernykstis langas svarus). ")
                       + f"{size} size, "
                       f"{contracts}x kontraktai (risk-sizing ~1.5%)."),
             "pnl": 0,
