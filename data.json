@@ -1,7 +1,7 @@
 {
   "meta": {
     "startDate": "2026-06-12",
-    "lastUpdate": "2026-12-15 17:38 (intraday, po auto #191)",
+    "lastUpdate": "2026-12-15 17:53 (intraday, po auto #191)",
     "runCount": 191,
     "accountStart": 100000,
     "spyStartPrice": 737.76,
@@ -754,9 +754,9 @@
     },
     {
       "date": "2026-12-15",
-      "strategy": 91082,
-      "spy": 94460,
-      "qqq": 88216
+      "strategy": 91001,
+      "spy": 94258,
+      "qqq": 88204
     }
   ],
   "openPositions": [
@@ -776,7 +776,7 @@
       "putDelta": -0.118,
       "putPremium": 0.335,
       "credit": 0.62,
-      "currentCost": 0.53,
+      "currentCost": 0.55,
       "contracts": 10,
       "bpRegT": 4160,
       "stopCost": 1.24,
@@ -787,8 +787,8 @@
       "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
       "stressWorstGap": -2321,
       "notes": "AUTO entry. IVR=64.1 (CBOE-1y). worst 3y 1d gap 20.0%. earnings 2026-12-17 (cikle). full size, 10x kontraktai (risk-sizing ~1.5%).",
-      "pnl": 90,
-      "spotNow": 34.205
+      "pnl": 70,
+      "spotNow": 34.05
     },
     {
       "id": 113,
@@ -806,7 +806,7 @@
       "putDelta": -0.191,
       "putPremium": 2.695,
       "credit": 5.07,
-      "currentCost": 4.83,
+      "currentCost": 5.09,
       "contracts": 2,
       "bpRegT": 8074,
       "stopCost": 10.14,
@@ -817,8 +817,8 @@
       "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
       "stressWorstGap": -1413,
       "notes": "AUTO entry. IVR=60.1 (CBOE-1y). worst 3y 1d gap 7.6%. earnings 2027-01-20 (ne cikle). full size, 2x kontraktai (risk-sizing ~1.5%).",
-      "pnl": 48,
-      "spotNow": 256.765
+      "pnl": -4,
+      "spotNow": 255.89
     },
     {
       "id": 115,
@@ -836,7 +836,7 @@
       "putDelta": -0.161,
       "putPremium": 5.3,
       "credit": 9.43,
-      "currentCost": 15.56,
+      "currentCost": 15.74,
       "contracts": 1,
       "bpRegT": 5695,
       "stopCost": 18.86,
@@ -847,8 +847,8 @@
       "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
       "stressWorstGap": -3287,
       "notes": "AUTO entry. IVR=48.8 (CBOE-1y). worst 3y 1d gap 15.5%. earnings data n/a (Zacks; NASDAQ kalendorius <=7d svarus). half size, 1x kontraktai (risk-sizing ~1.5%).",
-      "pnl": -613,
-      "spotNow": 430.69
+      "pnl": -631,
+      "spotNow": 429.9
     },
     {
       "id": 116,
@@ -866,7 +866,7 @@
       "putDelta": -0.159,
       "putPremium": 8.425,
       "credit": 14.83,
-      "currentCost": 13.27,
+      "currentCost": 13.35,
       "contracts": 1,
       "bpRegT": 7985,
       "stopCost": 29.66,
@@ -877,8 +877,8 @@
       "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
       "stressWorstGap": -6668,
       "notes": "AUTO entry. IVR=45.7 (CBOE-1y). worst 3y 1d gap 20.3%. earnings data n/a (Zacks; NASDAQ kalendorius <=7d svarus). half size, 1x kontraktai (risk-sizing ~1.5%).",
-      "pnl": 156,
-      "spotNow": 669.115
+      "pnl": 148,
+      "spotNow": 669.21
     },
     {
       "id": 119,
@@ -908,7 +908,7 @@
       "stressWorstGap": -1898,
       "notes": "AUTO entry. IVR=44.4 (CBOE-1y). worst 3y 1d gap 35.9%. earnings data n/a (Zacks; NASDAQ kalendorius <=7d ir pernykstis langas svarus). half size, 6x kontraktai (risk-sizing ~1.5%). BP headroom sizing down: 6x -> 4x.",
       "pnl": -128,
-      "spotNow": 21.26
+      "spotNow": 21.205
     },
     {
       "id": 120,
@@ -926,7 +926,7 @@
       "putDelta": -0.158,
       "putPremium": 3.425,
       "credit": 5.1,
-      "currentCost": 4.19,
+      "currentCost": 3.95,
       "contracts": 1,
       "bpRegT": 1220,
       "stopCost": 10.2,
@@ -937,8 +937,8 @@
       "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
       "stressWorstGap": -510,
       "notes": "AUTO entry. IVR=76.4 (CBOE-1y). worst 3y 1d gap 26.1%. earnings data n/a (Zacks; NASDAQ kalendorius <=7d ir pernykstis langas svarus). full size, 3x kontraktai (risk-sizing ~1.5%). BP headroom sizing down: 3x -> 1x.",
-      "pnl": 91,
-      "spotNow": 56.885
+      "pnl": 115,
+      "spotNow": 57.32
     },
     {
       "id": 121,
@@ -956,7 +956,7 @@
       "putDelta": -0.171,
       "putPremium": 1.82,
       "credit": 2.99,
-      "currentCost": 3.08,
+      "currentCost": 3.26,
       "contracts": 1,
       "bpRegT": 1028,
       "stopCost": 5.98,
@@ -967,8 +967,8 @@
       "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
       "stressWorstGap": -724,
       "notes": "AUTO entry. IVR=39.6 (CBOE-1y). worst 3y 1d gap 23.5%. earnings data n/a (Zacks; NASDAQ kalendorius <=7d ir pernykstis langas svarus). half size, 3x kontraktai (risk-sizing ~1.5%). BP headroom sizing down: 3x -> 1x.",
-      "pnl": -9,
-      "spotNow": 65.675
+      "pnl": -27,
+      "spotNow": 65.23
     },
     {
       "id": 123,
@@ -986,7 +986,7 @@
       "putDelta": -0.152,
       "putPremium": 0.44,
       "credit": 0.7,
-      "currentCost": 0.91,
+      "currentCost": 0.93,
       "contracts": 2,
       "bpRegT": 1076,
       "stopCost": 1.4,
@@ -997,8 +997,8 @@
       "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
       "stressWorstGap": -219,
       "notes": "AUTO entry. IVR=41.0 (CBOE-1y). worst 3y 1d gap 11.1%. earnings 2027-01-15 (cikle). half size, 10x kontraktai (risk-sizing ~1.5%). BP headroom sizing down: 10x -> 2x.",
-      "pnl": -42,
-      "spotNow": 44.065
+      "pnl": -46,
+      "spotNow": 44.018
     },
     {
       "id": 124,
@@ -1046,7 +1046,7 @@
       "putDelta": -0.158,
       "putPremium": 2.82,
       "credit": 4.79,
-      "currentCost": 3.62,
+      "currentCost": 3.58,
       "contracts": 1,
       "bpRegT": 1769,
       "stopCost": 9.58,
@@ -1057,8 +1057,8 @@
       "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
       "stressWorstGap": -2142,
       "notes": "AUTO entry. IVR=76.9 (CBOE-1y). worst 3y 1d gap 31.5%. earnings data n/a (Zacks; NASDAQ kalendorius <=7d ir pernykstis langas svarus). full size, 3x kontraktai (risk-sizing ~1.5%). BP headroom sizing down: 3x -> 1x.",
-      "pnl": 117,
-      "spotNow": 120.56
+      "pnl": 121,
+      "spotNow": 120.6601
     },
     {
       "id": 126,
@@ -1076,7 +1076,7 @@
       "putDelta": -0.176,
       "putPremium": 1.55,
       "credit": 2.46,
-      "currentCost": 2.03,
+      "currentCost": 2.0,
       "contracts": 2,
       "bpRegT": 1594,
       "stopCost": 4.92,
@@ -1087,8 +1087,8 @@
       "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
       "stressWorstGap": -1610,
       "notes": "AUTO entry. IVR=50.8 (CBOE-1y). worst 3y 1d gap 28.6%. earnings 2027-01-28 (ne cikle). full size, 6x kontraktai (risk-sizing ~1.5%). BP headroom sizing down: 6x -> 2x.",
-      "pnl": 86,
-      "spotNow": 51.745
+      "pnl": 92,
+      "spotNow": 51.805
     },
     {
       "id": 127,
@@ -1106,7 +1106,7 @@
       "putDelta": -0.156,
       "putPremium": 6.975,
       "credit": 13.3,
-      "currentCost": 12.91,
+      "currentCost": 13.04,
       "contracts": 1,
       "bpRegT": 6950,
       "stopCost": 26.6,
@@ -1117,8 +1117,8 @@
       "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
       "stressWorstGap": -1330,
       "notes": "AUTO entry. IVR=59.5 (CBOE-1y). worst 3y 1d gap 11.6%. earnings data n/a (Zacks; NASDAQ kalendorius <=7d ir pernykstis langas svarus). full size, 1x kontraktai (risk-sizing ~1.5%).",
-      "pnl": 39,
-      "spotNow": 535.25
+      "pnl": 26,
+      "spotNow": 534.7
     },
     {
       "id": 128,
@@ -1136,7 +1136,7 @@
       "putDelta": -0.137,
       "putPremium": 0.58,
       "credit": 1.21,
-      "currentCost": 1.22,
+      "currentCost": 1.26,
       "contracts": 1,
       "bpRegT": 746,
       "stopCost": 2.42,
@@ -1147,8 +1147,8 @@
       "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
       "stressWorstGap": -300,
       "notes": "AUTO entry. IVR=36.6 (CBOE-1y). worst 3y 1d gap 14.7%. earnings data n/a (Zacks; NASDAQ kalendorius <=7d ir pernykstis langas svarus). half size, 6x kontraktai (risk-sizing ~1.5%). BP headroom sizing down: 6x -> 1x.",
-      "pnl": -1,
-      "spotNow": 58.96
+      "pnl": -5,
+      "spotNow": 58.585
     },
     {
       "id": 129,
@@ -1166,7 +1166,7 @@
       "putDelta": -0.174,
       "putPremium": 2.42,
       "credit": 3.89,
-      "currentCost": 4.74,
+      "currentCost": 4.78,
       "contracts": 1,
       "bpRegT": 1364,
       "stopCost": 7.78,
@@ -1177,8 +1177,8 @@
       "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
       "stressWorstGap": -1676,
       "notes": "AUTO entry. IVR=56.9 (CBOE-1y). worst 3y 1d gap 31.1%. earnings data n/a (Zacks; NASDAQ kalendorius <=7d ir pernykstis langas svarus). full size, 4x kontraktai (risk-sizing ~1.5%). BP headroom sizing down: 4x -> 1x.",
-      "pnl": -85,
-      "spotNow": 91.23
+      "pnl": -89,
+      "spotNow": 91.065
     },
     {
       "id": 130,
@@ -1196,7 +1196,7 @@
       "putDelta": -0.188,
       "putPremium": 1.84,
       "credit": 2.95,
-      "currentCost": 3.18,
+      "currentCost": 2.92,
       "contracts": 1,
       "bpRegT": 2103,
       "stopCost": 5.9,
@@ -1207,8 +1207,8 @@
       "dataSource": "CBOE delayed + CBOE-1y IVR + Yahoo stress + NASDAQ earnings (auto)",
       "stressWorstGap": -1398,
       "notes": "AUTO entry. IVR=48.5 (CBOE-1y). worst 3y 1d gap 15.4%. earnings 2027-01-26 (ne cikle). half size, 3x kontraktai (risk-sizing ~1.5%). BP headroom sizing down: 3x -> 1x.",
-      "pnl": -23,
-      "spotNow": 151.425
+      "pnl": 3,
+      "spotNow": 152.53
     }
   ],
   "closedTrades": [
